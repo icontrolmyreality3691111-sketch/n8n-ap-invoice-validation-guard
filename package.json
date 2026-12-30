@@ -1,0 +1,17 @@
+{
+  "name": "n8n-ap-invoice-validation-guard",
+  "version": "0.1.0",
+  "description": "Zero-dependency, fail-closed canonical vendor+invoice duplicate guard for n8n Code nodes and Node.js AP pre-draft validation.",
+  "private": false,
+  "license": "MIT",
+  "type": "commonjs",
+  "main": "src/duplicate-guard.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}
