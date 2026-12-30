@@ -1,0 +1,185 @@
+{
+  "fixture_id": "mit-companion-duplicate-guard-synthetic-v0.1",
+  "synthetic_only": true,
+  "description": "100% synthetic RFC 2606 .example test records covering unique bills, case/whitespace intra-batch duplicates, prior_seen_ledger object and legacy VENDOR|INV duplicates, pipe-delimiter collision safety, and fail-closed blank/non-string identifier handling.",
+  "prior_seen_ledger": [
+    {
+      "vendor": "Redwood Commercial Controls Inc.",
+      "invoice_number": "INV-77319"
+    },
+    "BlueRidge Duct & Sheet Metal Co.|INV-55014",
+    null,
+    "",
+    "   ",
+    "|INV-ONLY-NO-VENDOR",
+    "VENDOR-ONLY-NO-INV|",
+    "MALFORMED-WITHOUT-DELIMITER",
+    {
+      "vendor": "   ",
+      "invoice_number": "INV-BLANK-VENDOR"
+    },
+    42
+  ],
+  "invoices": [
+    {
+      "id": "SYN-01",
+      "vendor": "Summit HVAC Supply LLC",
+      "vendor_email": "billing@summit-hvac.example",
+      "invoice_number": "INV-20931"
+    },
+    {
+      "id": "SYN-02",
+      "vendor": "Copperline Electrical Distributors",
+      "vendor_email": "ar@copperline-elec.example",
+      "invoice_number": "INV-44102"
+    },
+    {
+      "id": "SYN-03",
+      "vendor": "  summit   hvac supply llc ",
+      "vendor_email": "billing@summit-hvac.example",
+      "invoice_number": " inv-20931 "
+    },
+    {
+      "id": "SYN-04",
+      "vendor": "REDWOOD COMMERCIAL CONTROLS INC.",
+      "vendor_email": "invoices@redwood-controls.example",
+      "invoice_number": "inv-77319"
+    },
+    {
+      "id": "SYN-05",
+      "vendor": "BlueRidge Duct & Sheet Metal Co.",
+      "vendor_email": "ap@blueridge-duct.example",
+      "invoice_number": "INV-55014"
+    },
+    {
+      "id": "SYN-06",
+      "vendor": "A|B",
+      "vendor_email": "ap@ab-delimiter-test.example",
+      "invoice_number": "C"
+    },
+    {
+      "id": "SYN-07",
+      "vendor": "A",
+      "vendor_email": "ap@a-delimiter-test.example",
+      "invoice_number": "B|C"
+    },
+    {
+      "id": "SYN-08",
+      "vendor": "   ",
+      "vendor_email": "unknown1@blank-vendor.example",
+      "invoice_number": "INV-90001"
+    },
+    {
+      "id": "SYN-09",
+      "vendor": null,
+      "vendor_email": "unknown2@blank-vendor.example",
+      "invoice_number": "INV-90001"
+    },
+    {
+      "id": "SYN-10",
+      "vendor": "Northstar Mechanical Parts Co.",
+      "vendor_email": "ap@northstar-parts.example",
+      "invoice_number": 51409
+    },
+    {
+      "id": "SYN-11",
+      "vendor": "",
+      "vendor_email": "missing-both@invalid-record.example",
+      "invoice_number": null
+    }
+  ],
+  "expected_outcomes": [
+    {
+      "id": "SYN-01",
+      "expected_status": "UNIQUE",
+      "expected_duplicate_blocked": false,
+      "expected_canonical_key": "[\"SUMMIT HVAC SUPPLY LLC\",\"INV-20931\"]",
+      "expected_reason_codes": []
+    },
+    {
+      "id": "SYN-02",
+      "expected_status": "UNIQUE",
+      "expected_duplicate_blocked": false,
+      "expected_canonical_key": "[\"COPPERLINE ELECTRICAL DISTRIBUTORS\",\"INV-44102\"]",
+      "expected_reason_codes": []
+    },
+    {
+      "id": "SYN-03",
+      "expected_status": "BLOCKED_DUPLICATE",
+      "expected_duplicate_blocked": true,
+      "expected_canonical_key": "[\"SUMMIT HVAC SUPPLY LLC\",\"INV-20931\"]",
+      "expected_reason_codes": [
+        "DUPLICATE_VENDOR_INVOICE"
+      ]
+    },
+    {
+      "id": "SYN-04",
+      "expected_status": "BLOCKED_DUPLICATE",
+      "expected_duplicate_blocked": true,
+      "expected_canonical_key": "[\"REDWOOD COMMERCIAL CONTROLS INC.\",\"INV-77319\"]",
+      "expected_reason_codes": [
+        "DUPLICATE_VENDOR_INVOICE"
+      ]
+    },
+    {
+      "id": "SYN-05",
+      "expected_status": "BLOCKED_DUPLICATE",
+      "expected_duplicate_blocked": true,
+      "expected_canonical_key": "[\"BLUERIDGE DUCT & SHEET METAL CO.\",\"INV-55014\"]",
+      "expected_reason_codes": [
+        "DUPLICATE_VENDOR_INVOICE"
+      ]
+    },
+    {
+      "id": "SYN-06",
+      "expected_status": "UNIQUE",
+      "expected_duplicate_blocked": false,
+      "expected_canonical_key": "[\"A|B\",\"C\"]",
+      "expected_reason_codes": []
+    },
+    {
+      "id": "SYN-07",
+      "expected_status": "UNIQUE",
+      "expected_duplicate_blocked": false,
+      "expected_canonical_key": "[\"A\",\"B|C\"]",
+      "expected_reason_codes": []
+    },
+    {
+      "id": "SYN-08",
+      "expected_status": "NEEDS_REVIEW",
+      "expected_duplicate_blocked": false,
+      "expected_canonical_key": null,
+      "expected_reason_codes": [
+        "MISSING_VENDOR"
+      ]
+    },
+    {
+      "id": "SYN-09",
+      "expected_status": "NEEDS_REVIEW",
+      "expected_duplicate_blocked": false,
+      "expected_canonical_key": null,
+      "expected_reason_codes": [
+        "MISSING_VENDOR"
+      ]
+    },
+    {
+      "id": "SYN-10",
+      "expected_status": "NEEDS_REVIEW",
+      "expected_duplicate_blocked": false,
+      "expected_canonical_key": null,
+      "expected_reason_codes": [
+        "MISSING_INVOICE_NUMBER"
+      ]
+    },
+    {
+      "id": "SYN-11",
+      "expected_status": "NEEDS_REVIEW",
+      "expected_duplicate_blocked": false,
+      "expected_canonical_key": null,
+      "expected_reason_codes": [
+        "MISSING_VENDOR",
+        "MISSING_INVOICE_NUMBER"
+      ]
+    }
+  ]
+}
